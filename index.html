@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>NAKUL DRIVE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head>
+<body><canvas id="c"></canvas>
+<div id="hud" class="hide">
+ <canvas id="mini" width="170" height="170"></canvas>
+ <div id="spd"><b id="kmh">0</b><small>KM/H</small><div id="gear">N</div><div id="rpmb"><i id="rpmi"></i></div></div>
+ <div id="info"><div id="pos"></div><div id="cpi"></div><div id="tm"></div><div id="dst"></div><div id="drf"></div></div>
+ <div id="msg"></div><div id="keys">W/S throttle·brake &nbsp; A/D steer &nbsp; SPACE handbrake &nbsp; C camera &nbsp; R reset &nbsp; E/Q shift (manual) &nbsp; ESC menu</div>
+</div>
+<div id="menu">
+ <div class="panel" id="p-main"><h1>NAKUL <span>DRIVE</span></h1>
+  <button data-go="play">PLAY</button><button data-go="garage">GARAGE</button><button data-go="map">MAP</button><button data-go="race">RACE</button><button data-go="settings">SETTINGS</button><button data-go="about">ABOUT</button></div>
+ <div class="panel hide" id="p-play"><h2>PLAY</h2><button data-mode="free">FREE ROAM</button><button data-mode="traffic">TRAFFIC MODE</button><button data-mode="drift">DRIFT MODE</button><button data-mode="challenge">CHALLENGES</button><button data-go="main" class="back">BACK</button></div>
+ <div class="panel hide" id="p-race"><h2>RACE</h2><button data-mode="street">STREET RACING</button><button data-mode="circuit">CIRCUIT RACING</button><button data-mode="trial">TIME TRIAL</button><button data-go="main" class="back">BACK</button></div>
+ <div class="panel hide" id="p-garage"><h2>GARAGE</h2><div id="carlist"></div><div id="paint"></div><div id="wheels"><button data-rim="0">STOCK WHEELS</button><button data-rim="1">SPORT</button><button data-rim="2">CHROME</button></div><div id="stats"></div><button data-go="main" class="back">BACK</button></div>
+ <div class="panel hide" id="p-map"><h2>CITY MAP</h2><canvas id="bigmap" width="420" height="420"></canvas><button data-go="main" class="back">BACK</button></div>
+ <div class="panel hide" id="p-settings"><h2>SETTINGS</h2>
+  <div>GRAPHICS (reloads)<br><button data-gfx="LOW">LOW</button><button data-gfx="MEDIUM">MEDIUM</button><button data-gfx="HIGH">HIGH</button></div>
+  <div><button id="t-rain">RAIN: OFF</button><button id="t-man">TRANSMISSION: AUTO</button><button id="t-time">TIME +3H</button></div>
+  <div>VOLUME <input id="vol" type="range" min="0" max="1" step=".05" value=".6"></div><button data-go="main" class="back">BACK</button></div>
+ <div class="panel hide" id="p-about"><h2>ABOUT</h2><p>NAKUL DRIVE — browser open-world driving game (Three.js). Procedural city, custom vehicle physics. See README.md, MODEL_LICENSES.md and ASSET_SOURCES.md.</p><button data-go="main" class="back">BACK</button></div>
+</div>
+<script type="module" src="js/main.js"></script></body></html>
